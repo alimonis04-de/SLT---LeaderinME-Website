@@ -1,4 +1,33 @@
 
+/* 
+.hero {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 40%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    color: white;
+    /* text-align: center; */
+} */
+
+
 
 /* NavBar */
 header{
@@ -91,7 +120,7 @@ nav{
 }
 .hero{
     /* border: 1px solid black; */
-    background-color: #1D315E;
+    background-color: #006FB3;
     padding: 50px;
     display: flex;
     flex-wrap: wrap;
@@ -99,6 +128,10 @@ nav{
     /* border-width: 100; */
     margin: 0;
 }
+
+/* .heropic{
+    position: absolute;
+} */
 
 .para_contant>a{
     text-decoration: none;
@@ -110,6 +143,7 @@ nav{
 .hero_contant{
     /* border: 1px solid black; */
     width: 900px;
+    
     
 }
 
@@ -305,7 +339,7 @@ nav{
     padding: 20px;
     width: 450px;
     padding-top: -100px;
-}
+}     
 
 .Activities_box:hover{
     transform: translateY(-10px);
