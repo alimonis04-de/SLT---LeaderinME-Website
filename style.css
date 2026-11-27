@@ -1,44 +1,12 @@
 
-/* 
-.hero {
-    width: 100%;
-    height: 100vh;
-    position: relative;
-    overflow: hidden;
-}
-
-.hero video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
-}
-
-.hero-content {
-    position: absolute;
-    top: 50%;
-    left: 40%;
-    transform: translate(-50%, -50%);
-    z-index: 2;
-    color: white;
-    /* text-align: center; */
-} */
-
-
-
 /* NavBar */
 header{
         position: fixed;
-        /* z-index: 1000; */
         background-color: white;
         width: 100%;
         flex-wrap: wrap;
         justify-content: space-around;
          border: 1px solid goldenrod;
-        
 }
 
 img{
@@ -81,11 +49,6 @@ nav{
     flex-wrap: wrap;
     justify-content: space-around !important;
 }
-/* .navbar{
-    padding-left: 20px;
-} */
-
-
 
 .feedback{
     border: 2px solid green;
@@ -94,11 +57,8 @@ nav{
     text-align: center;
     border-radius: 20px;
     margin-top: 35px;
-    font-size: 20px;
-        
-    
+    font-size: 20px;    
 }
-
 
 .feedback>a{
     text-decoration: none;
@@ -113,25 +73,24 @@ nav{
 
 
 
+/* Hero Section with background video */
+
+
+
+
 
 /* Hero Section */
-#home{
+ #home{
     width: 100%;
 }
 .hero{
-    /* border: 1px solid black; */
     background-color: #006FB3;
     padding: 50px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-around;
-    /* border-width: 100; */
     margin: 0;
 }
-
-/* .heropic{
-    position: absolute;
-} */
 
 .para_contant>a{
     text-decoration: none;
@@ -141,10 +100,7 @@ nav{
 }
 
 .hero_contant{
-    /* border: 1px solid black; */
     width: 900px;
-    
-    
 }
 
 .hero_contant>h1{
@@ -164,7 +120,6 @@ nav{
     }
 }
 
-
 .hero_contant>.btn{
     display: flex;
     flex-wrap: wrap;
@@ -175,12 +130,6 @@ nav{
             row-gap: 20px ;
 
         }
-        /* .btn_golden>a{
-            font-size: 12px;
-        }
-        .btn_outline>a{
-            font-size: 12px;
-        } */
 }
     .btn{
         display: flex;
@@ -191,7 +140,6 @@ nav{
         box-shadow: white;
         outline: 5px solid white;
     }
-
     
     .btn_golden>a{
         text-decoration: none;
@@ -201,7 +149,6 @@ nav{
         border-radius: 25px;
         font-size: 15px;
         padding: 10px;
-        /* width: 100%; */
     }
     
     .btn_outline>a:hover{
@@ -211,14 +158,14 @@ nav{
     }
     .btn_outline>a{
         text-decoration: none;
-        /* background-color: #C2A23E; */
-    color: white;
-    border: 2px solid white;
-    border-radius: 25px;
-    font-size: 15px;
-    padding: 10px;
-    /* width: 100%; */
+        color: white;
+        border: 2px solid white;
+        border-radius: 25px;
+        font-size: 15px;
+        padding: 10px;
 }
+
+
 
 
 
