@@ -1,0 +1,1 @@
+alert("Hi, Welcome to the HPS Student Lighthouse Team, where student voices matter, leadership grows, and small actions create meaningful change.")
