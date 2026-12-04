@@ -1,4 +1,6 @@
-# Student Lighthouse Team (SLT) 🏫<img width="680" height="451" alt="image" src="https://github.com/user-attachments/assets/96e0882f-b44d-43d5-8167-66a70fe23a1a" />
+<img width="602" height="131" alt="image" src="https://github.com/user-attachments/assets/97b9f46a-2438-4ee8-9300-9ae3aee8e39c" />
+
+# Student Lighthouse Team (SLT) 🏫
 
 ### We Don't Follow the Crowd. We Lead It.
 
