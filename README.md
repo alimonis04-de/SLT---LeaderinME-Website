@@ -1,4 +1,5 @@
-# Student Lighthouse Team (SLT) 🏫
+# Student Lighthouse Team (SLT) 🏫<img width="680" height="451" alt="image" src="https://github.com/user-attachments/assets/96e0882f-b44d-43d5-8167-66a70fe23a1a" />
+
 ### We Don't Follow the Crowd. We Lead It.
 
 The **Student Lighthouse Team (SLT) Website** is a student-led web development project created to introduce the Student Lighthouse Team, showcase its activities, and communicate its mission, leadership, and achievements.
