@@ -1,12 +1,261 @@
 
-/* NavBar */
-header{
-        position: fixed;
-        background-color: white;
-        width: 100%;
+/* =================================
+   STUDENT LIGHTHOUSE TEAM NAVBAR
+================================= */
+
+.slt-header {
+    padding-top: 15px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #ffffff;
+    border-bottom: 2px solid #C2A23E;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.slt-navbar {
+    width: 100%;
+    padding: 5px 20px;
+    background-color: white;
+}
+
+.slt-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+
+.slt-logo img {
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+    padding: 0;
+    display: block;
+}
+
+@media screen and (max-width: 768px) {
+    .slt-logo>img {
+        width: 225px;
+
+    }
+}
+
+/* Navigation links */
+
+.slt-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.slt-links .nav-link {
+    position: relative;
+    color: #222 !important;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 15px 10px !important;
+    transition: 0.3s ease;
+}
+
+/* Golden underline animation */
+
+.slt-links .nav-link::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background-color: #C2A23E;
+    bottom: 5px;
+    left: 10px;
+    transition: width 0.3s ease;
+}
+
+.slt-links .nav-link:hover {
+    color: #C2A23E !important;
+}
+
+.slt-links .nav-link:hover::after {
+    width: calc(100% - 20px);
+}
+
+/* Feedback button */
+
+.slt-feedback {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background-color: #C2A23E;
+    color: black;
+
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+
+    padding: 11px 20px;
+    border-radius: 30px;
+    border: 2px solid #C2A23E;
+
+    margin-left: 10px;
+    transition: 0.3s ease;
+}
+
+.slt-feedback:hover {
+    background-color: white;
+    color: #C2A23E;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(194, 162, 62, 0.25);
+}
+
+/* HAMBURGER TOGGLE */
+
+.slt-toggler {
+    display: none;
+    width: 45px;
+    height: 40px;
+    background: white;
+    border: 2px solid #C2A23E;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 7px;
+
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.slt-toggler span {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background: #C2A23E;
+    border-radius: 5px;
+}
+
+@media screen and (max-width: 991px) {
+
+    .slt-toggler {
+        display: flex !important;
+    }
+
+    .slt-container {
+        display: flex;
         flex-wrap: wrap;
-        justify-content: space-around;
-         border: 1px solid goldenrod;
+        justify-content: space-between;
+    }
+
+    #sltNav {
+        flex-basis: 100%;
+        width: 100%;
+    }
+
+    .slt-links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Hamburger button */
+/* 
+.slt-toggler {
+    border: 2px solid #C2A23E;
+    padding: 8px;
+}
+
+.slt-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(194, 162, 62, 0.2);
+} */
+
+/* Tablet and mobile */
+
+/* @media screen and (max-width: 991px) {
+
+    .slt-navbar {
+        padding: 10px 15px;
+    }
+
+    .slt-logo img {
+        width: 225px;
+    }
+
+    .slt-links {
+        align-items: stretch;
+        gap: 5px;
+        margin: 15px 0;
+    }
+
+    .slt-links .nav-link {
+        padding: 12px 10px !important;
+    }
+
+    .slt-links .nav-link::after {
+        bottom: 5px;
+    }
+
+    .slt-feedback {
+        margin: 10px 0;
+        width: fit-content;
+    }
+} */
+
+/* Small mobile */
+/* 
+@media screen and (max-width: 400px) {
+
+    .slt-logo img {
+        width: 180px;
+    }
+
+    .slt-navbar {
+        padding: 8px 10px;
+    }
+} */
+/* Hamburger toggle */
+/* 
+.slt-toggler {
+    display: none;
+    border: 2px solid #C2A23E;
+    padding: 8px;
+    background-color: white;
+}
+
+@media screen and (max-width: 991px) {
+
+    .slt-toggler {
+        display: block;
+    }
+
+    .slt-links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+
+    .slt-links .nav-link {
+        width: 100%;
+    }
+}
+ */
+
+/* NavBar */
+/* header{
+    position: fixed;
+    background-color: white;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    border: 1px solid goldenrod;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
 }
 
 img{
@@ -63,7 +312,9 @@ nav{
 .feedback>a{
     text-decoration: none;
     color: black;
-}
+} */
+
+
 
 
 
@@ -74,22 +325,24 @@ nav{
 
 
 /* Hero Section with background video */
-
-
-
-
-
 /* Hero Section */
  #home{
     width: 100%;
 }
 .hero{
-    background-color: #006FB3;
+    padding: 0%;
+    width: 100%;
+    /* background-color: #006FB3; */
     padding: 50px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-around;
     margin: 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    align-items: center;
+    box-sizing: border-box;
 }
 
 .para_contant>a{
@@ -100,7 +353,7 @@ nav{
 }
 
 .hero_contant{
-    width: 900px;
+    width: 550px;
 }
 
 .hero_contant>h1{
@@ -125,6 +378,8 @@ nav{
     flex-wrap: wrap;
     
 }
+
+
 @media screen and (max-width: 768px) {
         .hero_contant>.btn{
             row-gap: 20px ;
@@ -167,6 +422,60 @@ nav{
 
 
 
+.hero_video {
+    position: absolute;
+    /* top: 0; */
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 0;
+    object-fit: cover;
+}
+
+@media screen and (max-width: 768px) {
+
+    .hero {
+        width: 100%;
+        min-height: 100vh;
+        height: auto;
+        /* padding: 120px 20px 50px; */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .hero_video {
+        position: absolute;
+        /* top: 0; */
+        /* left: 0; */
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .hero_contant {
+        font-size: 1px;
+        width: 100%;
+        max-width: 550px;
+    }
+
+    .heropic {
+        width: 250px;
+        /* max-width: 400px; */
+        height: auto;
+    }
+
+    .hero_contant > h1 {
+        font-size: clamp(50px, 2vw, 2px);
+    }
+
+    .hero_contant > .para_contant2 {
+        font-size: 18px;
+    }
+}
 
 
 
@@ -434,7 +743,7 @@ nav{
 /* ============================= */
 
 footer {
-    background-color: #006FB3;
+    background-color: rgb(0, 56, 123);
     padding: 60px 5%;
     width: 100%;
     box-sizing: border-box;
