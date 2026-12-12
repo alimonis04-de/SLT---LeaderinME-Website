@@ -804,6 +804,441 @@ nav{
 
 
 
+/* Meet the Team */
+.team-hero {
+    min-height: 520px;
+    position: relative;
+    background-color: rgb(0, 56, 123);
+    /* background:
+    linear-gradient(
+        rgba(10, 28, 36, 0.75),
+        rgba(10, 28, 36, 0.75)
+    ),
+    url("./images/team-group.jpg"); */
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.team-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    color: #00387B;
+}
+
+.team-hero-content span {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.team-hero-content h1 {
+    /* font-size: clamp(45px, 7vw, 75px); */
+    font-weight: 800;
+    margin: 20px 0;
+    font-size: 80px;
+    -webkit-text-stroke: 2px #C2A23E;
+}
+
+.team-hero-content h1 span {
+    color: var(--gold);
+    font-size: inherit;
+}
+
+.team-hero-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #eeeeee;
+    margin-bottom: 30px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: white;
+    text-decoration: none;
+    padding: 14px 27px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: #C2A23E;
+    color: var(--dark);
+    transform: translateY(-4px);
+}
+
+
+/* =========================
+   INTRODUCTION
+========================= */
+
+.team-intro {
+    padding: 90px 10%;
+    text-align: center;
+    background: white;
+}
+
+.intro-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.section-label {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.intro-content h2 {
+    color: var(--dark);
+    font-size: clamp(30px, 5vw, 43px);
+    font-weight: 800;
+    margin: 20px 0;
+}
+
+.intro-content h2 span {
+    color: var(--gold);
+}
+
+.intro-content p {
+    color: #777;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+
+/* =========================
+   MAIN TEAM IMAGE
+========================= */
+
+.main-team {
+    padding: 10px 8% 90px;
+}
+
+.main-team-image {
+    position: relative;
+    max-width: 1150px;
+    height: 550px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.main-team-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.main-team-image:hover img {
+    transform: scale(1.04);
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 70px 35px 30px;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.85)
+    );
+
+    color: white;
+}
+
+.image-caption span {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.image-caption h2 {
+    font-size: 35px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+
+/* =========================
+   ACTIVITIES SECTION
+========================= */
+
+.activities-section {
+    background: var(--light);
+    padding: 90px 8%;
+}
+
+.activities-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 55px;
+}
+
+.activities-heading h2 {
+    color: var(--dark);
+    font-size: 42px;
+    font-weight: 800;
+    margin: 18px 0;
+}
+
+.activities-heading h2 span {
+    color: var(--gold);
+}
+
+.activities-heading p {
+    color: #777;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+
+/* Photo Grid */
+
+.activities-grid {
+    max-width: 1150px;
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+.activity-card {
+    height: 330px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.activity-large {
+    grid-row: span 2;
+    height: 685px;
+}
+
+.activity-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.6s;
+}
+
+.activity-card:hover img {
+    transform: scale(1.08);
+}
+
+.activity-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+
+    padding: 50px 25px 25px;
+
+    color: white;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.85)
+    );
+
+    transform: translateY(8px);
+    transition: 0.3s;
+}
+
+.activity-card:hover .activity-caption {
+    transform: translateY(0);
+}
+
+.activity-caption h3 {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.activity-caption p {
+    font-size: 14px;
+    color: #eeeeee;
+    margin: 0;
+}
+
+
+/* =========================
+   BELIEF SECTION
+========================= */
+
+.team-belief {
+    background: var(--dark);
+    padding: 85px 20px;
+    text-align: center;
+    color: white;
+}
+
+.belief-content {
+    max-width: 800px;
+    margin: auto;
+}
+
+.belief-content i {
+    font-size: 45px;
+    color: var(--gold);
+    margin-bottom: 25px;
+}
+
+.belief-content h2 {
+    font-size: clamp(27px, 4vw, 40px);
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.belief-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #ddd;
+}
+
+.belief-content span {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+
+
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 991px) {
+
+    .slt-links {
+        align-items: flex-start;
+        padding: 20px 0;
+        gap: 8px;
+    }
+
+    .slt-feedback {
+        display: inline-block;
+        margin-top: 10px;
+    }
+
+    .team-hero {
+        min-height: 450px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .team-intro {
+        padding: 65px 7%;
+    }
+
+    .main-team {
+        padding: 10px 5% 65px;
+    }
+
+    .main-team-image {
+        height: 400px;
+    }
+
+    .activities-section {
+        padding: 70px 5%;
+    }
+
+    .activities-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-large {
+        grid-row: auto;
+        height: 350px;
+    }
+
+    .activity-card {
+        height: 300px;
+    }
+
+    .activities-heading h2 {
+        font-size: 34px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .slt-logo img {
+        width: 210px;
+    }
+
+    .team-hero {
+        min-height: 420px;
+    }
+
+    .team-hero-content p {
+        font-size: 15px;
+    }
+
+    .main-team-image {
+        height: 300px;
+    }
+
+    .image-caption h2 {
+        font-size: 25px;
+    }
+
+    .image-caption {
+        padding: 50px 20px 20px;
+    }
+
+    .activity-card,
+    .activity-large {
+        height: 260px;
+    }
+
+    .belief-content h2 {
+        font-size: 27px;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Activities Section */
 .Activities_boxmain{
