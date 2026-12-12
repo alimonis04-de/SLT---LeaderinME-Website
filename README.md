@@ -1,4 +1,4 @@
-<img src="https://github.com/alimonis04-de/SLT---LeaderinME-Website/blob/main/hps%20trans.png?raw=true">
+<img src="https://github.com/alimonis04-de/SLT---LeaderinME-Website/blob/main/hps%20trans.png?raw=true" align="center">
 
 <img width="602" height="131" alt="image" src="https://github.com/user-attachments/assets/97b9f46a-2438-4ee8-9300-9ae3aee8e39c" />
 
