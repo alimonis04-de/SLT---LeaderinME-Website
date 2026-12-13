@@ -843,7 +843,7 @@ nav{
 
 .team-hero-content h1 {
     /* font-size: clamp(45px, 7vw, 75px); */
-    font-weight: 800;
+    font-weight: 800 ;
     margin: 20px 0;
     font-size: 80px;
     -webkit-text-stroke: 2px #C2A23E;
@@ -1289,11 +1289,286 @@ nav{
 
 
 /* ArtWork section */
-.gallery8achievement_contant{
+```css
+/* =====================================
+   PREMIUM ART & CREATIVITY GALLERY
+===================================== */
+
+.art-gallery {
+    background: #f7f8f5;
+    padding: 100px 6%;
+    width: 100%;
+    overflow: hidden;
+}
+
+.gallery-container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+/* Gallery Heading */
+
+.gallery-header {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 65px;
+}
+
+.gallery-eyebrow {
+    color: #285c3a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.gallery-header h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    color: #172c20;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+}
+
+.gallery-header h1 span {
+    color: #a78a43;
+}
+
+.gallery-header > p {
+    color: #737b74;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.gallery-divider {
+    width: 65px;
+    height: 3px;
+    background: #b69a52;
+    margin: 30px auto 0;
+    border-radius: 5px;
+}
+
+
+/* Artwork Grid */
+
+.art-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px;
+    align-items: stretch;
+}
+
+
+/* Artwork Card */
+
+.art-card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e9ece7;
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.art-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(25, 50, 32, 0.12);
+    border-color: #b69a52;
+}
+
+
+/* Artwork Image */
+
+.art-image {
+    height: 340px;
+    position: relative;
+    overflow: hidden;
+    background: #e9ede8;
+}
+
+.art-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+
+    object-fit: contain;
+    background: #f1f1ed;
+
+    transition: transform 0.6s ease;
+}
+
+.art-card:hover .art-image img {
+    transform: scale(1.04);
+}
+
+
+/* Artwork Number */
+
+.art-number {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+
+    background: rgba(255, 255, 255, 0.92);
+    color: #285c3a;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    padding: 8px 12px;
+    border-radius: 5px;
+}
+
+
+/* Artwork Information */
+
+.art-info {
+    padding: 25px 24px 28px;
+    text-align: left;
+}
+
+.art-category {
+    display: inline-block;
+    color: #367047;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.art-info h2 {
+    color: #1d3024;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0 0 8px;
+}
+
+.art-subtitle {
+    color: #92958f;
+    font-size: 13px;
+    font-style: italic;
+    margin: 0 0 12px;
+}
+
+.artist-name {
+    color: #444d45;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 15px 0 5px;
+}
+
+.artist-section {
+    color: #999e98;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+
+/* Gallery Footer */
+
+.gallery-footer {
+    text-align: center;
+    margin-top: 80px;
+    padding-top: 35px;
+    border-top: 1px solid #e1e5df;
+}
+
+.gallery-footer p {
+    color: #285c3a;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.gallery-footer span {
+    color: #888e87;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   TABLET RESPONSIVENESS
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .art-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+    }
+
+    .art-image {
+        height: 320px;
+    }
+
+    .art-gallery {
+        padding: 80px 5%;
+    }
+
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 600px) {
+
+    .art-gallery {
+        padding: 65px 18px;
+    }
+
+    .gallery-header {
+        margin-bottom: 40px;
+    }
+
+    .gallery-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .gallery-header h1 {
+        font-size: 36px;
+        letter-spacing: -1px;
+    }
+
+    .gallery-header > p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .art-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .art-image {
+        height: 350px;
+    }
+
+    .art-info {
+        padding: 22px;
+    }
+
+    .art-info h2 {
+        font-size: 18px;
+    }
+
+    .gallery-footer {
+        margin-top: 55px;
+    }
+
+}
+/* .gallery8achievement_contant{
     text-align: center;
     background-color: aliceblue;
     padding: 100px;
-    /* display: flex; */
 }
 
 .art{
@@ -1329,7 +1604,7 @@ nav{
     display: flex;
     justify-content: space-between;
     row-gap: 50px;
-}
+} */
 
 
 
