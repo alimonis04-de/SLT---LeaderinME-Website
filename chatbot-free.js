@@ -18,11 +18,60 @@
     const FAQ = [
         {
             keywords: ["hello", "hi", "hey", "salam", "assalam"],
-            answer: "Hello! Welcome to the Student Lighthouse Team website. Ask me about our team, the 7 Habits, or how to use this site."
+            answer: "Hello! Welcome to the SLT - Student Lighthouse Team Website. Ask me about Leader in Me,Ask me about our team, the 7 Habits, or how to use this site."
         },
+        {
+            keywords: ["hello", "hi", "hey", "salam", "assalam"],
+            answer: "Hello! Welcome to the SLT - Student Lighthouse Team Website. Ask me about Leader in Me,Ask me about our team, the 7 Habits, or how to use this site."
+        },
+        {
+    keywords: [
+        "team",
+        "slt team",
+        "team members",
+        "who are the team members",
+        "meet our team",
+        "school leadership team",
+        "principal",
+        "coordinator",
+        "slt leader",
+        "who created the website",
+        "website developer",
+        "web developer",
+        "qazi ali monis",
+        "mr minhas tajani",
+        "tajani",
+        "minhas",
+        "ms neha khan",
+        "ms neha",
+        "neha",
+        "rohaan",
+        "rohaan raza"
+    ],
+
+    answer: `Meet the team behind the Student Lighthouse Team (SLT) at Habib Public School:
+
+    1. Mr. Minhas Tajani – Principal of Habib Public School, providing overall school leadership.
+
+    2. Ms. Neha Khan – SLT Coordinator, supporting and guiding the team's activities.
+
+    3. Mr. Rohaan Raza – SLT Member and Coordinator of the Leadership Program, helping promote leadership development.
+
+    4. Qazi Ali Monis – SLT Leader in Me Web Developer and Multidisciplinary Artist. He is a young software engineer who contributed his technical, artistic, and creative skills to develop the SLT website and promote the Leader in Me initiative.
+
+    Together, they contribute to building a culture of leadership, creativity, and excellence at Habib Public School.`
+},
         {
             keywords: ["what is slt", "lighthouse", "student lighthouse", "who are you", "about"],
             answer: "The Student Lighthouse Team (SLT) is a group of student leaders at Habib Public School. We believe everyone can be a leader, and we work on student leadership, community service, environmental action, and honesty."
+        },
+        {
+            keywords: ["tell me about leader in me", "lim", "success", "growth", "about"],
+            answer: "Leader in Me is a leadership and personal development program that helps students discover their strengths, build confidence, and develop essential life skills. Based on the 7 Habits of Highly Effective People, it teaches us to take responsibility, set goals, manage time, communicate effectively, work as a team, and make positive decisions. It transforms us into proactive, confident, and responsible individuals who lead themselves first and inspire others through their actions. By developing these habits, we become better students, stronger leaders, and more prepared for lifelong success."
+        },
+        {
+            keywords: ["Who created the Leader in Me website?", "Qazi Ali Monis", "qazi", "ali", "monis", "Artist", "Software developer", "software engineer", "Website Creator & Developer", "Web Design & Development", "created", "Creative Vision", "Artistic Skills", "Leader in Me Promotion", "Digital Innovation", "Leadership & Creativity", "Young Software Engineer", "Multidisciplinary Artist", "web developer" ],
+            answer: "The Leader in Me website was created by Qazi Ali Monis, a member of the Student Lighthouse Team at Habib Public School. He is a young software engineer and multidisciplinary artist who combines his technical expertise with artistic creativity. He contributed his programming, design, and artistic skills to promote the Leader in Me initiative and bring the school's leadership vision to life through a digital platform.\nIf You are interested to know about him explore his projects https://github.com/alimonis04-de"
         },
         {
             keywords: ["mission", "purpose", "goal", "why"],
@@ -97,7 +146,9 @@
     // Quick buttons shown at the start
     const SUGGESTIONS = [
         "What is SLT?",
+        "Tell Me about Leader in Me program",
         "Explain the 7 Habits",
+        "Who are the Team Members?",
         "How can I give feedback?"
     ];
 

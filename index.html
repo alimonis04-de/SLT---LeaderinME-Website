@@ -62,15 +62,21 @@
                             
 
 <!-- Feedback -->
-<a class="slt-feedback"
+<!-- <a class="slt-feedback"
    href="https://mail.google.com/mail/?view=cm&fs=1&to=ali.monis18839%40habibschools.edu.pk&su=SLT-Habib Public School Website%20Feedback&body=Hello Qazi Ali Monis %2C%0A%0AMy%20Name%3A%0A%0AMy%20Feedback%3A"
    target="_blank"
    rel="noopener noreferrer">
 
     <i class="fa-solid fa-reply-all"></i>
     Feedback
-</a>
+</a> -->
+<a class="slt-feedback"
+   href="https://docs.google.com/forms/d/e/1FAIpQLSdq7_Sr4q8o_hD8MyL0NqlLx1yvxZiEYmctLFvCNSFT2XUehA/viewform?usp=publish-editor"
+   target="_blank">
 
+    <i class="fa-solid fa-reply-all"></i>
+    Feedback
+</a>
 
                        
 
@@ -110,9 +116,12 @@
     <div class="hero">
 
         <!-- Background Video -->
-        <video class="hero_video" autoplay muted loop playsinline>
-            <source src="https://www.pexels.com/download/video/856429/" type="video/mp4">
+         <video class="hero_video" id="heroVideo" autoplay muted loop playsinline preload="auto">
+            <source src="./HERO SECTION.mp4" type="video/mp4">
         </video>
+        <!-- <video class="hero_video" autoplay muted loop playsinline>
+            <source src="https://www.pexels.com/download/video/856429/" type="video/mp4">
+        </video> -->
 
         <!-- Hero Text and Buttons -->
         <div class="hero_contant">
@@ -214,7 +223,7 @@
             <p><a href="./7habits.html">The 7 Habits</a></p>
             <p><a href="./Activities.html">Meet The Team</a></p>
             <p><a href="./gallery.html">Gallery & Achievement</a></p>
-            <p><a href="https://mail.google.com/mail/?view=cm&fs=1&to=ali.monis18839@habibschools.edu.pk&su=Website%20Feedback&body=Hello,%0A%0AMy%20Name:%0A%0AMy%20Feedback:"
+            <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSdq7_Sr4q8o_hD8MyL0NqlLx1yvxZiEYmctLFvCNSFT2XUehA/viewform?usp=publish-editor"
                        target="_blank"
                        rel="noopener noreferrer">Feedback</a></p>
             <p><a href="https://mail.google.com/mail/?view=cm&fs=1&to=ali.monis18839@habibschools.edu.pk&su=Website%20Feedback&body=Hello,%0A%0AMy%20Name:%0A%0AMy%20Feedback:"
@@ -268,6 +277,31 @@
 </footer>
 
 
+
+
+
+
+<!-- JavaScript For Hero Video -->
+<script>
+    const heroVideo = document.getElementById("heroVideo");
+
+    // Start the video (some phones need this)
+    heroVideo.play().catch(function () {});
+
+    // If it ever stops, start it again
+    heroVideo.addEventListener("ended", function () {
+        heroVideo.currentTime = 0;
+        heroVideo.play();
+    });
+
+    // Play again when the person comes back to the tab
+    document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) {
+            heroVideo.play().catch(function () {});
+        }
+    });
+</script>
+<!-- JavaScript Link For AI ChatBot -->
 <script src="./chatbot-free.js"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
