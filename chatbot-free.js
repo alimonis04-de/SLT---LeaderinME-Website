@@ -350,9 +350,9 @@
 
         {
             id: "principal", title: "Who is the Principal?",
-            keywords: ["principal", "who is the principal", "head of school", "minhas", "tajani", "minhas tajani", "mr minhas tajani"],
+            keywords: ["principal", "who is the principal","principle", "head of school", "minhas", "tajani", "minhas tajani", "mr minhas tajani"],
             answer: "Mr. Minhas Tajani is the Principal of Habib Public School. He provides overall leadership for the school.",
-            next: ["coordinator", "team"]
+            next: ["coordinator", "team", "Web-developer","Multidiciplinary Artist"]
         },
 
         {
@@ -365,13 +365,13 @@
         {
             id: "rohaan", title: "Who is Mr. Rohaan Raza?",
             keywords: ["rohaan", "rohaan raza", "mr rohaan", "raza", "leadership program coordinator", "leadership programme coordinator"],
-            answer: "Mr. Rohaan Raza is an SLT Member and the Coordinator of the Leadership Program. He helps promote leadership development at Habib Public School.",
+            answer: "Mr. Rohaan Raza is an SLT Member and the Senior Section Coordinator of the Leadership Program. He helps promote leadership development at Habib Public School.",
             next: ["coordinator", "team"]
         },
 
         {
             id: "dev", title: "Who made this website?",
-            keywords: ["who created the website", "who created this website", "who made this website", "who made the website", "who built the website", "website developer", "web developer", "developer", "who created", "who made", "creator", "qazi", "monis", "qazi ali monis", "ali monis", "software engineer", "artist", "who designed"],
+            keywords: ["who created the website", "created", "who created this website", "who made this website", "who made the website", "who built the website", "website developer", "web developer", "developer", "who created", "who made", "creator", "qazi", "monis", "qazi ali monis", "ali monis", "software engineer", "artist", "who designed"],
             answer: "This website was created by Qazi Ali Monis, a member of the Student Lighthouse Team at Habib Public School. He is a young software engineer and multidisciplinary artist who combined his programming, design and artistic skills to promote the Leader in Me initiative.\n\nTo see his projects, visit: https://github.com/alimonis04-de",
             next: ["team", "gallery", "feedback"]
         },
@@ -463,14 +463,14 @@
         {
             id: "gallery", title: "Where is the Art Gallery?",
             keywords: ["art", "art gallery", "gallery", "drawing", "drawings", "painting", "paintings", "artwork", "artworks", "achievement", "achievements", "creativity"],
-            answer: "Our Art Gallery page shows student artwork and achievements. Please take a look!",
+            answer: "Our Art Gallery page shows student artwork and achievements.\nThis page gives us the key message that 'Creativity has no limites', Please take a look!" ,
             links: [{ label: "Open Art Gallery", href: "./gallery.html" }],
             next: ["team", "dev", "feedback"]
         },
 
         {
             id: "site", title: "How do I use this website?",
-            keywords: ["how to use", "use this website", "pages", "navigate", "menu", "where can i find", "website help", "this website", "sections", "site map"],
+            keywords: ["how to use", "use this website", "pages", "struggling", "struggling to use this website", "navigate", "menu", "where can i find", "website help", "this website", "sections", "site map"],
             answer: "This website has these pages:\n- Home\n- About Us: our mission\n- The 7 Habits: learn each habit\n- Meet The Team: our members and activities\n- Art Gallery: student artwork and achievements\n\nUse the menu at the top to move between pages. On a phone, tap the three-line button.",
             links: [
                 { label: "About Us", href: "./about.html" },
