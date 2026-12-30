@@ -1107,7 +1107,7 @@
         },
         {
             id: "thanks", title: "Thank you", boost: 3,
-            keywords: ["thank", "thanks", "thank you", "shukriya", "jazakallah", "jazak allah"],
+            keywords: ["thank","alright", "thanks", "thank you", "shukriya", "jazakallah", "jazak allah"],
             answer: "You're welcome! Ask me anything else you like."
         },
         {
