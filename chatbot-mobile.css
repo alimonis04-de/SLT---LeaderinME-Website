@@ -1,0 +1,37 @@
+/* SLT Assistant: phone layout. Load AFTER chatbot.css and the add-on CSS. */
+@media (max-width: 600px), (max-height: 500px) and (pointer: coarse) {
+  /* Full screen instead of a small floating box */
+  .slt-chat-panel, .slt-chat-panel.expanded {
+    top: 0; left: 0; right: 0; bottom: auto;
+    width: 100%; max-width: 100%;
+    height: 100vh; height: 100dvh; max-height: none;
+    border: 0; border-radius: 0; z-index: 10000;
+    transition: none;
+  }
+  .slt-chat-launcher { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; }
+
+  /* Header */
+  .slt-chat-header { padding: calc(8px + env(safe-area-inset-top, 0px)) 8px 10px 12px; gap: 6px; }
+  .slt-chat-header img { width: 32px; height: 32px; }
+  .slt-chat-title { min-width: 0; }
+  .slt-chat-title small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slt-chat-iconbtn, .slt-chat-close { min-width: 40px; min-height: 40px; }
+  .slt-chat-header [aria-label="Expand chat"] { display: none; } /* already full screen */
+
+  /* Messages */
+  .slt-chat-messages { padding: 12px; overscroll-behavior: contain; }
+  .slt-msg, .slt-think { max-width: 94%; }
+  .slt-copy { min-width: 36px; min-height: 36px; }
+
+  /* Suggestions: one swipeable row */
+  .slt-chat-suggestions { flex-wrap: nowrap; overflow-x: auto; max-height: none; flex-shrink: 0; padding: 0 12px 8px; scrollbar-width: none; }
+  .slt-chat-suggestions button { flex: none; min-height: 38px; }
+
+  /* Input bar (16px text stops iPhone auto-zoom) */
+  .slt-chat-form { gap: 4px; padding: 8px; }
+  .slt-chat-input { font-size: 16px; padding: 10px 12px; }
+  .slt-round { width: 36px; }
+  .slt-chat-send { flex: none; }
+  .slt-note { padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); font-size: 11px; }
+  .slt-goal input { font-size: 16px; }
+}
