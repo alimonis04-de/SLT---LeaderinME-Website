@@ -1474,14 +1474,9 @@ nav{
 
 /* Whole section */
 .newYeartext{
-    padding: 100px;  
-    /* border: 1px solid red; */
-    /* width: 500px; */
-    /* width: 400px; */
-    /* text-align: center; */
-    ;
+    padding: 80px;  
+    
 }
-
 .ny-section {
     /* align-items: center; */
     background-color: #0d1b3d;
