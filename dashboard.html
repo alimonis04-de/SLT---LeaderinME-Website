@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SLT Dashboard</title>
+  <style>
+    body{margin:0;font-family:system-ui,sans-serif;background:#f7f8f5;color:#172c20}
+    header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px;background:#00387B;color:#fff;border-bottom:4px solid #C2A23E}
+    h1{font-size:1.3rem;margin:0}
+    main{max-width:800px;margin:auto;padding:24px}
+    button{padding:8px 18px;border:0;border-radius:30px;background:#C2A23E;font-weight:600;cursor:pointer}
+  </style>
+</head>
+<body>
+  <header><h1 id="title">Checking your login…</h1><button id="logout">Log out</button></header>
+  <main><p id="welcome"></p><p id="next"></p></main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script>
+    const leave = () => location.replace("./index.html");
+
+    (async () => {
+      const db = sltClient();
+      const { data: { user } } = await db.auth.getUser();
+      if (!user) return leave();
+      const { data: me } = await db.from("profiles").select("full_name, role").eq("id", user.id).single();
+      if (!me) return leave();
+
+      const admin = me.role === "admin" && new URLSearchParams(location.search).get("area") === "admin";
+      document.getElementById("title").textContent = admin ? "Admin dashboard" : "SLT Team area";
+      document.getElementById("welcome").textContent = "Welcome, " + me.full_name + ".";
+      document.getElementById("next").textContent = admin
+        ? "Coming next: website editing and the activity log."
+        : "Coming next: announcements and team chat.";
+    })().catch(leave);
+
+    document.getElementById("logout").onclick = async () => {
+      try { await sltClient().auth.signOut(); } finally { leave(); }
+    };
+  </script>
+</body>
+</html>
