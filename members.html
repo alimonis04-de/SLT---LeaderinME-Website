@@ -1,0 +1,300 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLT Chat</title><link rel="stylesheet" href="./portal.css">
+</head>
+<body>
+<p id="error" role="alert" hidden></p>
+<div class="shell members" id="shell">
+  <aside>
+    <div class="bar"><b id="myName">Loading…</b><button class="plain" id="newGroup">＋ Group</button><button class="plain" id="logout">Log out</button></div>
+    <div class="pad"><input id="search" placeholder="🔍 Search chats and people" aria-label="Search"></div>
+    <form class="pad" id="groupForm" hidden><input id="groupName" placeholder="Group name, then tick people" maxlength="60" required><button class="gold">Create group</button></form>
+    <div class="list" id="list"></div>
+  </aside>
+  <section class="chat">
+    <div class="bar"><button class="plain back" id="back" aria-label="Back">←</button><b id="chatName">Select a chat</b><button class="gold" id="call" hidden>📞 Call</button></div>
+    <div class="messages" id="messages"></div>
+    <form class="composer" id="composer" hidden><input id="text" placeholder="Type a message" maxlength="2000" autocomplete="off" required><button>Send ➤</button></form>
+  </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script src="./portal.js"></script>
+<script>
+(async () => {
+  const { db, me } = await start();
+  $("myName").textContent = me.full_name;
+  let rooms = [], posts = [], people = [], room, drawn = "";
+  const picked = new Set();
+  const NEWS = "news";
+  const other = r => people.find(p => r.members?.includes(p.id) && p.id !== me.id);
+  const title = r => r.id === NEWS ? "📢 Announcements" : r.name === "Direct chat" ? other(r)?.full_name || "Chat" : r.name;
+  const inRoom = id => posts.filter(p => (p.room || NEWS) === id);
+
+  function row(name, sub, online, on, click) {
+    if (!name.toLowerCase().includes($("search").value.toLowerCase())) return;
+    const b = el("button", "row" + (on ? " on" : ""), "", $("list"));
+    b.type = "button";
+    el("span", "avatar" + (online ? " online" : ""), [...name.replace("📢 ", "")][0].toUpperCase(), b);
+    const d = el("div", "", "", b);
+    el("b", "", name, d);
+    el("small", "", sub, d);
+    b.onclick = click;
+    return b;
+  }
+
+  function draw() {
+    const grouping = !$("groupForm").hidden;
+    $("list").replaceChildren();
+    if (!grouping) rooms.forEach(r => {
+      const last = inRoom(r.id)[0];
+      row(title(r), last ? `${last.author}: ${last.body}` : "No messages yet",
+        r.name === "Direct chat" && other(r) && isOnline(other(r)), r.id === room, () => open(r.id));
+    });
+    el("small", "pad", grouping ? "Tick members" : "People", $("list"));
+    people.filter(p => p.id !== me.id).forEach(p => {
+      const b = row(p.full_name, isOnline(p) ? "Online" : p.last_seen ? "Last seen " + time(p.last_seen) : "Offline",
+        isOnline(p), false, () => {
+          if (!grouping) return direct(p.id);
+          picked.has(p.id) ? picked.delete(p.id) : picked.add(p.id);
+          draw();
+        });
+      if (b && grouping) el("span", "", picked.has(p.id) ? "✅" : "⬜", b);
+    });
+
+    const current = rooms.find(r => r.id === room);
+    if (!current) return;
+    $("chatName").textContent = title(current);
+    $("composer").hidden = false;
+    $("call").hidden = room === NEWS;
+    const shown = inRoom(room).reverse();
+    const key = room + shown.map(p => p.id).join();
+    if (key === drawn) return; // nothing new, so keep the scroll position
+    drawn = key;
+    $("messages").replaceChildren();
+    shown.forEach(p => {
+      const mine = p.user_id === me.id;
+      const bubble = el("div", "bubble" + (mine ? " mine" : ""), "", $("messages"));
+      if (!mine) el("b", "", p.author, bubble);
+      el("span", "", p.body, bubble);
+      const meta = el("small", "", time(p.created_at), bubble);
+      if (mine || me.role === "admin") el("button", "plain", "Delete", meta).onclick = async () => {
+        if (!confirm("Delete this message for everyone?")) return;
+        fail((await db.from("posts").delete().eq("id", p.id)).error);
+        load();
+      };
+    });
+    $("messages").scrollTop = $("messages").scrollHeight;
+  }
+
+  async function load() {
+    const [r, p, u] = await Promise.all([
+      db.from("rooms").select("*").order("name"),
+      db.from("posts").select("*").order("id", { ascending: false }).limit(500),
+      db.from("profiles").select("*").neq("role", "pending").order("full_name")
+    ]);
+    if (fail(r.error || p.error || u.error)) return;
+    posts = p.data; people = u.data;
+    rooms = [{ id: NEWS, name: "Announcements" }, ...r.data];
+    draw();
+  }
+
+  function open(id) { room = id; $("shell").classList.add("open"); draw(); }
+
+  async function makeRoom(name, members) {
+    const { data, error } = await db.from("rooms").insert({ name, members }).select().single();
+    if (fail(error)) return;
+    await load();
+    open(data.id);
+    return true;
+  }
+
+  function direct(id) {
+    const found = rooms.find(r => r.name === "Direct chat" && r.members.includes(id) && r.members.includes(me.id));
+    found ? open(found.id) : makeRoom("Direct chat", [me.id, id]);
+  }
+
+  async function send(body) {
+    const { error } = await db.from("posts").insert({ room: room === NEWS ? null : room, body });
+    if (fail(error)) return;
+    await load();
+    return true;
+  }
+
+  $("composer").onsubmit = async e => {
+    e.preventDefault();
+    const body = $("text").value.trim();
+    if (body && await send(body)) $("text").value = "";
+  };
+  $("call").onclick = () => {
+    window.open("https://meet.jit.si/slt-" + room, "_blank", "noopener");
+    send("📞 I started a call. Press the Call button to join.");
+  };
+  $("newGroup").onclick = () => { $("groupForm").hidden = !$("groupForm").hidden; picked.clear(); draw(); };
+  $("groupForm").onsubmit = async e => {
+    e.preventDefault();
+    if (!picked.size) return fail({ message: "Tick at least one person." });
+    if (await makeRoom($("groupName").value.trim(), [me.id, ...picked])) { $("groupForm").reset(); $("groupForm").hidden = true; draw(); }
+  };
+  $("search").oninput = draw;
+  $("back").onclick = () => $("shell").classList.remove("open");
+
+  await load();
+  setInterval(load, 4000);
+})().catch(fail);
+</script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLT Chat</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="./portal.css">
+</head>
+<body>
+<p id="error" role="alert" hidden></p>
+<div class="shell members" id="shell">
+  <aside>
+    <div class="bar"><b id="myName">Loading…</b><button class="plain" id="newGroup"><i class="fa-solid fa-user-group"></i> New group</button><button class="plain" id="logout" title="Log out" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></button></div>
+    <div class="pad"><input id="search" placeholder="Search chats and people" aria-label="Search"></div>
+    <form class="pad" id="groupForm" hidden><input id="groupName" placeholder="Group name, then tick people" maxlength="60" required><button class="gold">Create group</button></form>
+    <div class="list" id="list"></div>
+  </aside>
+  <section class="chat">
+    <div class="bar"><button class="plain back" id="back" aria-label="Back">←</button><b id="chatName">Select a chat</b><button class="gold" id="call" hidden><i class="fa-solid fa-phone"></i> Call</button></div>
+    <div class="messages" id="messages"></div>
+    <form class="composer" id="composer" hidden><input id="text" placeholder="Type a message" maxlength="2000" autocomplete="off" required><button>Send</button></form>
+  </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script src="./portal.js"></script>
+<script>
+(async () => {
+  const { db, me } = await start();
+  $("myName").textContent = me.full_name;
+  let rooms = [], posts = [], people = [], room, drawn = "";
+  const picked = new Set();
+  const NEWS = "news";
+  const other = r => people.find(p => r.members?.includes(p.id) && p.id !== me.id);
+  const title = r => r.id === NEWS ? "Announcements" : r.name === "Direct chat" ? other(r)?.full_name || "Chat" : r.name;
+  const inRoom = id => posts.filter(p => (p.room || NEWS) === id);
+
+  function row(name, sub, online, on, click) {
+    if (!name.toLowerCase().includes($("search").value.toLowerCase())) return;
+    const b = el("button", "row" + (on ? " on" : ""), "", $("list"));
+    b.type = "button";
+    el("span", "avatar" + (online ? " online" : ""), [...name][0].toUpperCase(), b);
+    const d = el("div", "", "", b);
+    el("b", "", name, d);
+    el("small", "", sub, d);
+    b.onclick = click;
+    return b;
+  }
+
+  function draw() {
+    const grouping = !$("groupForm").hidden;
+    $("list").replaceChildren();
+    if (!grouping) rooms.forEach(r => {
+      const last = inRoom(r.id)[0];
+      row(title(r), last ? `${last.author}: ${last.body}` : "No messages yet",
+        r.name === "Direct chat" && other(r) && isOnline(other(r)), r.id === room, () => open(r.id));
+    });
+    el("small", "pad", grouping ? "Tick members" : "People", $("list"));
+    people.filter(p => p.id !== me.id).forEach(p => {
+      const b = row(p.full_name, isOnline(p) ? "Online" : p.last_seen ? "Last seen " + time(p.last_seen) : "Offline",
+        isOnline(p), false, () => {
+          if (!grouping) return direct(p.id);
+          picked.has(p.id) ? picked.delete(p.id) : picked.add(p.id);
+          draw();
+        });
+      if (b && grouping) el("span", "", picked.has(p.id) ? "Added ✓" : "Add", b);
+    });
+
+    const current = rooms.find(r => r.id === room);
+    if (!current) return;
+    $("chatName").textContent = title(current);
+    $("composer").hidden = false;
+    $("call").hidden = room === NEWS;
+    const shown = inRoom(room).reverse();
+    const key = room + shown.map(p => p.id).join();
+    if (key === drawn) return; // nothing new, so keep the scroll position
+    drawn = key;
+    $("messages").replaceChildren();
+    shown.forEach(p => {
+      const mine = p.user_id === me.id;
+      const bubble = el("div", "bubble" + (mine ? " mine" : ""), "", $("messages"));
+      if (!mine) el("b", "", p.author, bubble);
+      el("span", "", p.body, bubble);
+      const meta = el("small", "", time(p.created_at), bubble);
+      if (mine || me.role === "admin") el("button", "plain", "Delete", meta).onclick = async () => {
+        if (!confirm("Delete this message for everyone?")) return;
+        fail((await db.from("posts").delete().eq("id", p.id)).error);
+        load();
+      };
+    });
+    $("messages").scrollTop = $("messages").scrollHeight;
+  }
+
+  async function load() {
+    const [r, p, u] = await Promise.all([
+      db.from("rooms").select("*").order("name"),
+      db.from("posts").select("*").order("id", { ascending: false }).limit(500),
+      db.from("profiles").select("*").neq("role", "pending").order("full_name")
+    ]);
+    if (fail(r.error || p.error || u.error)) return;
+    posts = p.data; people = u.data;
+    rooms = [{ id: NEWS, name: "Announcements" }, ...r.data];
+    draw();
+  }
+
+  function open(id) { room = id; $("shell").classList.add("open"); draw(); }
+
+  async function makeRoom(name, members) {
+    const { data, error } = await db.from("rooms").insert({ name, members }).select().single();
+    if (fail(error)) return;
+    await load();
+    open(data.id);
+    return true;
+  }
+
+  function direct(id) {
+    const found = rooms.find(r => r.name === "Direct chat" && r.members.includes(id) && r.members.includes(me.id));
+    found ? open(found.id) : makeRoom("Direct chat", [me.id, id]);
+  }
+
+  async function send(body) {
+    const { error } = await db.from("posts").insert({ room: room === NEWS ? null : room, body });
+    if (fail(error)) return;
+    await load();
+    return true;
+  }
+
+  $("composer").onsubmit = async e => {
+    e.preventDefault();
+    const body = $("text").value.trim();
+    if (body && await send(body)) $("text").value = "";
+  };
+  $("call").onclick = () => {
+    window.open("https://meet.jit.si/slt-" + room, "_blank", "noopener");
+    send("I started a call. Press the Call button to join.");
+  };
+  $("newGroup").onclick = () => { $("groupForm").hidden = !$("groupForm").hidden; picked.clear(); draw(); };
+  $("groupForm").onsubmit = async e => {
+    e.preventDefault();
+    if (!picked.size) return fail({ message: "Tick at least one person." });
+    if (await makeRoom($("groupName").value.trim(), [me.id, ...picked])) { $("groupForm").reset(); $("groupForm").hidden = true; draw(); }
+  };
+  $("search").oninput = draw;
+  $("back").onclick = () => $("shell").classList.remove("open");
+
+  await load();
+  setInterval(load, 4000);
+})().catch(fail);
+</script>
+</body>
+</html>

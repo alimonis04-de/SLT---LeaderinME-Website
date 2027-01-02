@@ -1,0 +1,209 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLT Admin</title><link rel="stylesheet" href="./portal.css">
+</head>
+<body>
+<p id="error" role="alert" hidden></p>
+<div class="shell adminshell">
+  <aside>
+    <div class="bar"><b>SLT Admin</b><button class="plain" id="logout">Log out</button></div>
+    <nav id="nav"><button class="on" data-tab="accounts">👥 Accounts</button><button data-tab="activity">📋 Activity records</button><button data-tab="news">📢 Announcements</button><button data-tab="chat">💬 Team chat</button></nav>
+  </aside>
+  <main class="admin">
+    <h1 id="hello">Loading…</h1>
+    <div class="cards">
+      <div class="card"><strong id="members">–</strong>Members</div>
+      <div class="card"><strong id="pending">–</strong>Waiting approval</div>
+      <div class="card"><strong id="online">–</strong>Online now</div>
+      <div class="card"><strong id="newsCount">–</strong>Announcements</div>
+    </div>
+    <section class="panel">
+      <form class="composer" id="newsForm" hidden><input id="text" placeholder="Write an announcement" maxlength="2000" required><button>Publish</button></form>
+      <input id="search" placeholder="🔍 Search" aria-label="Search">
+      <div id="rows"></div>
+    </section>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script src="./portal.js"></script>
+<script>
+(async () => {
+  const { db, me } = await start();
+  if (me.role !== "admin") return location.replace("./members.html");
+  $("hello").textContent = "Welcome, " + me.full_name;
+  let tab = "accounts", data = {};
+
+  const run = async query => { fail((await query).error); load(); };
+
+  function row(title, sub, label, click, cls = "") {
+    if (!(title + sub).toLowerCase().includes($("search").value.toLowerCase())) return;
+    const r = el("div", "row", "", $("rows"));
+    const d = el("div", "", "", r);
+    el("b", "", title, d);
+    el("small", "", sub, d);
+    el("button", cls, label, r).onclick = click;
+  }
+
+  function draw() {
+    const { people, log, news } = data;
+    if (!people) return;
+    $("members").textContent = people.filter(p => p.role !== "pending").length;
+    $("pending").textContent = people.filter(p => p.role === "pending").length;
+    $("online").textContent = people.filter(isOnline).length;
+    $("newsCount").textContent = news.length;
+    $("newsForm").hidden = tab !== "news";
+    $("rows").replaceChildren();
+    if (tab === "accounts") people.filter(p => p.id !== me.id).forEach(p => {
+      const waiting = p.role === "pending";
+      row(`${p.full_name} (${waiting ? "waiting" : p.role})`, p.email, waiting ? "Approve" : "Block", () => {
+        if (!waiting && !confirm(`Block ${p.full_name}?`)) return;
+        run(db.from("profiles").update({ role: waiting ? "member" : "pending" }).eq("id", p.id));
+      }, waiting ? "gold" : "");
+    });
+    if (tab === "activity") log.forEach(a => row(a.what, time(a.created_at), "Delete",
+      () => confirm("Delete this record?") && run(db.from("activity").delete().eq("id", a.id))));
+    if (tab === "news") news.forEach(n => row(n.body, `${n.author} · ${time(n.created_at)}`, "Delete",
+      () => confirm("Delete this announcement?") && run(db.from("posts").delete().eq("id", n.id))));
+  }
+
+  async function load() {
+    const [u, a, n] = await Promise.all([
+      db.from("profiles").select("*").order("role", { ascending: false }),
+      db.from("activity").select("*").order("id", { ascending: false }).limit(200),
+      db.from("posts").select("*").is("room", null).order("id", { ascending: false }).limit(200)
+    ]);
+    if (fail(u.error || a.error || n.error)) return;
+    data = { people: u.data, log: a.data, news: n.data };
+    draw();
+  }
+
+  $("nav").onclick = e => {
+    const next = e.target.dataset.tab;
+    if (!next) return;
+    if (next === "chat") return location.assign("./members.html");
+    tab = next;
+    $("nav").querySelectorAll("button").forEach(b => b.classList.toggle("on", b === e.target));
+    draw();
+  };
+  $("newsForm").onsubmit = e => {
+    e.preventDefault();
+    run(db.from("posts").insert({ body: $("text").value.trim() }));
+    e.target.reset();
+  };
+  $("search").oninput = draw;
+
+  await load();
+  setInterval(load, 5000);
+})().catch(fail);
+</script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLT Admin</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="./portal.css">
+</head>
+<body>
+<p id="error" role="alert" hidden></p>
+<div class="shell adminshell">
+  <aside>
+    <div class="bar"><b>SLT Admin</b><button class="plain" id="logout">Log out</button></div>
+    <nav id="nav"><button class="on" data-tab="accounts"><i class="fa-solid fa-users"></i> Accounts</button><button data-tab="activity"><i class="fa-solid fa-clock-rotate-left"></i> Activity records</button><button data-tab="news"><i class="fa-solid fa-bullhorn"></i> Announcements</button><button data-tab="chat"><i class="fa-solid fa-comments"></i> Team chat</button></nav>
+  </aside>
+  <main class="admin">
+    <h1 id="hello">Loading…</h1>
+    <div class="cards">
+      <div class="card"><strong id="members">–</strong>Members</div>
+      <div class="card"><strong id="pending">–</strong>Waiting approval</div>
+      <div class="card"><strong id="online">–</strong>Online now</div>
+      <div class="card"><strong id="newsCount">–</strong>Announcements</div>
+    </div>
+    <section class="panel">
+      <form class="composer" id="newsForm" hidden><input id="text" placeholder="Write an announcement" maxlength="2000" required><button>Publish</button></form>
+      <input id="search" placeholder="Search" aria-label="Search">
+      <div id="rows"></div>
+    </section>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script src="./portal.js"></script>
+<script>
+(async () => {
+  const { db, me } = await start();
+  if (me.role !== "admin") return location.replace("./members.html");
+  $("hello").textContent = "Welcome, " + me.full_name;
+  let tab = "accounts", data = {};
+
+  const run = async query => { fail((await query).error); load(); };
+
+  function row(title, sub, label, click, cls = "", badge = "") {
+    if (!(title + sub).toLowerCase().includes($("search").value.toLowerCase())) return;
+    const r = el("div", "row", "", $("rows"));
+    const d = el("div", "", "", r);
+    el("b", "", title, d);
+    el("small", "", sub, d);
+    if (badge) el("span", "badge " + badge.toLowerCase(), badge, r);
+    el("button", cls, label, r).onclick = click;
+  }
+
+  function draw() {
+    const { people, log, news } = data;
+    if (!people) return;
+    $("members").textContent = people.filter(p => p.role !== "pending").length;
+    $("pending").textContent = people.filter(p => p.role === "pending").length;
+    $("online").textContent = people.filter(isOnline).length;
+    $("newsCount").textContent = news.length;
+    $("newsForm").hidden = tab !== "news";
+    $("rows").replaceChildren();
+    if (tab === "accounts") people.filter(p => p.id !== me.id).forEach(p => {
+      const waiting = p.role === "pending";
+      row(p.full_name, p.email, waiting ? "Approve" : "Block", () => {
+        if (!waiting && !confirm(`Block ${p.full_name}?`)) return;
+        run(db.from("profiles").update({ role: waiting ? "member" : "pending" }).eq("id", p.id));
+      }, waiting ? "" : "gold", waiting ? "Pending" : p.role === "admin" ? "Admin" : "Member");
+    });
+    if (tab === "activity") log.forEach(a => row(a.what, time(a.created_at), "Delete",
+      () => confirm("Delete this record?") && run(db.from("activity").delete().eq("id", a.id))));
+    if (tab === "news") news.forEach(n => row(n.body, `${n.author} · ${time(n.created_at)}`, "Delete",
+      () => confirm("Delete this announcement?") && run(db.from("posts").delete().eq("id", n.id))));
+  }
+
+  async function load() {
+    const [u, a, n] = await Promise.all([
+      db.from("profiles").select("*").order("role", { ascending: false }),
+      db.from("activity").select("*").order("id", { ascending: false }).limit(200),
+      db.from("posts").select("*").is("room", null).order("id", { ascending: false }).limit(200)
+    ]);
+    if (fail(u.error || a.error || n.error)) return;
+    data = { people: u.data, log: a.data, news: n.data };
+    draw();
+  }
+
+  $("nav").onclick = e => {
+    const next = e.target.closest("button")?.dataset.tab;
+    if (!next) return;
+    if (next === "chat") return location.assign("./members.html");
+    tab = next;
+    $("nav").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+    draw();
+  };
+  $("newsForm").onsubmit = e => {
+    e.preventDefault();
+    run(db.from("posts").insert({ body: $("text").value.trim() }));
+    e.target.reset();
+  };
+  $("search").oninput = draw;
+
+  await load();
+  setInterval(load, 5000);
+})().catch(fail);
+</script>
+</body>
+</html>
